@@ -392,3 +392,4 @@ if(location.pathname==='/'){document.addEventListener('click',(e)=>{const b=e.ta
   if(location.pathname==='/orcamento')renderOrcamentoNovo();
   if(location.pathname==='/admin')abaOrcamentosAdmin();
 })();
+if(location.pathname==='/orcamento'){const st=document.createElement('style');st.textContent='.orc-wrap label.orc-check{display:flex;justify-content:flex-start;text-align:left}.orc-wrap input[type=radio],.orc-wrap input[type=checkbox]{width:auto;flex:none;margin:0}';document.head.appendChild(st);}
