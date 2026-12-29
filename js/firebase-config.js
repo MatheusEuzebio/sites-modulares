@@ -1,14 +1,11 @@
-// Copie este arquivo para js/firebase-config.js e cole a configuração do SEU
-// projeto Firebase (Console do Firebase > Configurações do projeto > Seus apps > Web).
+// Configuração pública do app web do projeto Firebase sites-modulares.
 // A apiKey do Firebase web não é segredo: quem protege os dados são as
-// firestore.rules. Mesmo assim, nunca cole chave de conta de serviço aqui.
-export const firebaseConfig = null;
-// Exemplo do formato esperado:
-// export const firebaseConfig = {
-//   apiKey: "COLE_AQUI",
-//   authDomain: "seu-projeto.firebaseapp.com",
-//   projectId: "seu-projeto",
-//   storageBucket: "seu-projeto.firebasestorage.app",
-//   messagingSenderId: "000000000000",
-//   appId: "1:000000000000:web:xxxxxxxxxxxx",
-// };
+// firestore.rules.
+export const firebaseConfig = {
+  apiKey: "AIzaSyCL8qr9m4D4tZO5xmUGFul-CRN8faO1N8g",
+  authDomain: "sites-modulares.firebaseapp.com",
+  projectId: "sites-modulares",
+  storageBucket: "sites-modulares.firebasestorage.app",
+  messagingSenderId: "532468861986",
+  appId: "1:532468861986:web:3b982a3feac04c67f0ce7b",
+};
