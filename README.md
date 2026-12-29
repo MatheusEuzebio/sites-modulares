@@ -1,4 +1,4 @@
-# Sites modulares para comércios locais
+# Vitrine São Marcos — sites para comércios locais
 
 Um sistema só para todos os clientes: **template único** (HTML/CSS/JS puro, sem
 build) + **um documento por cliente no Firestore**. Cliente novo = documento

@@ -119,11 +119,11 @@ function ligarPulso() {
 }
 
 function renderHome(demos) {
-  document.title = "Sites para comércios locais — demonstrações";
+  document.title = "Vitrine São Marcos — Sites para comércios locais";
   app.innerHTML = `<main class="home" id="conteudo">
     <span class="demo-badge">Demonstrações</span>
     <h1>Site de uma página para o comércio do bairro</h1>
-    <p class="lead">Cardápio ou serviços com foto e preço, horário, rota e pedido direto no WhatsApp. Um sistema só: cada cliente é um documento no banco, com módulos ligados conforme o negócio.</p>
+    <p class="lead">A Vitrine São Marcos cria o site do seu comércio: cardápio ou serviços com foto e preço, horário, rota e pedido direto no WhatsApp. Um sistema só: cada cliente é um documento no banco, com módulos ligados conforme o negócio.</p>
     <section><h2>Veja os exemplos</h2><div class="grade">
     ${Object.values(demos).map(c => `<a class="card demo-card" href="/${esc(c.slug)}">
       <img src="${esc(urlSegura(c.heroImagem))}" alt="${esc(c.heroAlt || c.nome)}">
@@ -132,7 +132,7 @@ function renderHome(demos) {
     <section><h2>Preço justo por tipo de negócio</h2><div class="precos">
       ${[["Serviço simples", "R$ 497", "Barbearia, salão, pet shop, lavanderia"], ["Comida", "R$ 697", "Cardápio com foto e pedido no WhatsApp"], ["Academia e studio", "R$ 697", "Planos, horários e aula experimental"], ["Loja e moda", "R$ 897", "Catálogo e reserva no WhatsApp"]]
         .map(([t, p, d]) => `<div class="painel"><h3>${t}</h3><p class="preco">${p}</p><p style="color:var(--suave)">${d}</p></div>`).join("")}
-    </div><p class="sub" style="margin-top:16px">Mensalidade de manutenção a partir de R$ 49/mês. Demonstrações com negócios fictícios.</p></section>
+    </div><p class="sub" style="margin-top:16px">Mensalidade de manutenção a partir de R$ 49/mês. Demonstrações com negócios fictícios. Vitrine São Marcos.</p></section>
   </main>`;
 }
 
