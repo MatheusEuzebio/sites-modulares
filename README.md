@@ -65,9 +65,6 @@ Cada item tem botão de WhatsApp com a mensagem já montada.
 
 ## Preços aprovados (29/12/2026)
 
-Serviço simples R$ 497 · Comida R$ 697 · Academia/studio R$ 697 · Loja/moda
-R$ 897 · Premium R$ 1.197 · Combo com pack de 12 artes +R$ 150.
-Mensalidade: Essencial R$ 49 · Ativa R$ 79 · Completa R$ 129.
 
 ## Testes
 

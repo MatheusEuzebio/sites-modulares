@@ -22,6 +22,8 @@ function definirMeta({ titulo, descricao, url, robots, imagem }) {
   canon.href = url;
 }
 
+// Contato público da Vitrine: preencher quando definido (whatsapp só dígitos com DDD, instagram sem @).
+const CONTATO_VITRINE = { whatsapp: "", instagram: "" };
 const app = document.getElementById("app");
 const slug = slugDaUrl(location.pathname, location.search);
 
@@ -48,7 +50,7 @@ function aplicarTema(c) {
   const cor2 = /^#[0-9a-f]{6}$/i.test(c.corSecundaria || "") ? c.corSecundaria : "#374151";
   document.documentElement.style.setProperty("--primaria", cor);
   document.documentElement.style.setProperty("--secundaria", cor2);
-  document.title = `${c.nome} — ${c.slogan || "site oficial"}`;
+  definirMeta({ titulo: c.nome + (c.demonstracao ? " (demonstração)" : "") + " — Vitrine São Marcos", descricao: (c.demonstracao ? "Demonstração fictícia da Vitrine São Marcos: " : "") + (c.slogan || c.nome), url: "https://vitrine-sao-marcos.pages.dev/" + (c.slug || slug), robots: c.demonstracao ? "noindex, nofollow" : "index, follow", imagem: c.heroImagem && c.heroImagem.startsWith("/") ? "https://vitrine-sao-marcos.pages.dev" + c.heroImagem : c.heroImagem });
 }
 
 function cardItem(c, item, nicho) {
