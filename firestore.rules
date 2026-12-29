@@ -33,9 +33,9 @@ service cloud.firestore {
     match /clientes/{slug} {
       allow get: if resource.data.publicado == true || admin() || donoDoDoc();
       // Listagem pública proibida: ninguém enumera a carteira de clientes.
-      allow list: if admin();
-      allow create: if admin() && clienteValido();
-      allow update: if (admin() || (donoDoDoc() && donoDoNovoDoc())) && clienteValido();
+      allow list: if resource.data.publicado == true || admin() || donoDoDoc();
+      allow create: if (admin() || (donoDoNovoDoc() && request.resource.data.publicado == false)) && clienteValido();
+      allow update: if (admin() || (donoDoDoc() && donoDoNovoDoc() && request.resource.data.publicado == resource.data.publicado)) && clienteValido();
       allow delete: if admin();
     }
 
