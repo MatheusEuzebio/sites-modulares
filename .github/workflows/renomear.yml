@@ -18,8 +18,8 @@ jobs:
            "index.html": [
             ("<title>Sites para comércios locais</title>", "<title>Vitrine São Marcos — Sites para comércios locais</title>"),
             ('content="Site de uma página', 'content="Vitrine São Marcos: site de uma página'),
-            ("%3ES%3C/text", "%3EV%3C/text"),
-            ("Este site precisa de JavaScript", "Vitrine São Marcos: este site precisa de JavaScript"),
+            
+            
            ],
            "js/app.js": [
             ('document.title = "Sites para comércios locais — demonstrações";', 'document.title = "Vitrine São Marcos — Sites para comércios locais";'),
