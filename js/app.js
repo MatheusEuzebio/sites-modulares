@@ -166,16 +166,7 @@ function renderErro() {
   <a class="btn btn-zap" href="/">Ver as lojas</a></div></main>`;
 }
 
-(async () => {
-  try {
-    if (!slug) { renderHome(await Promise.race([carregarLojas(), new Promise((res) => setTimeout(async () => res(Object.values(await carregarDemo())), 5000))])); return; }
-    let cliente = null;
-    try { cliente = await carregarDoFirestore(slug); } catch { cliente = null; }
-    if (!cliente) cliente = (await carregarDemo())[slug] || null;
-    if (!cliente || cliente.publicado === false) { renderErro(); return; }
-    renderCliente(cliente);
-  } catch { renderErro(); }
-})();
+
 function categoriaDe(c) {
   const t = ((c.nicho || "") + " " + (c.nome || "")).toLowerCase();
   if (t.includes("pet")) return "pet";
@@ -268,4 +259,13 @@ function renderHome(lojas) {
   });
 }
 
-iniciar();
+(async () => {
+  try {
+    if (!slug) { renderHome(await Promise.race([carregarLojas(), new Promise((res) => setTimeout(async () => res(Object.values(await carregarDemo())), 5000))])); return; }
+    let cliente = null;
+    try { cliente = await carregarDoFirestore(slug); } catch { cliente = null; }
+    if (!cliente) cliente = (await carregarDemo())[slug] || null;
+    if (!cliente || cliente.publicado === false) { renderErro(); return; }
+    renderCliente(cliente);
+  } catch { renderErro(); }
+})();
