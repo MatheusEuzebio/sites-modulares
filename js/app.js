@@ -193,7 +193,7 @@ async function carregarLojas() {
       const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
       const { getFirestore, getDocs, collection, query, where } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
       const db = getFirestore(initializeApp(firebaseConfig));
-      const snap = await getDocs(query(collection(db, "clientes"), where("publicado", "==", true)));
+      const snap = await Promise.race([getDocs(query(collection(db, "clientes"), where("publicado", "==", true))), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))]);
       const lojas = snap.docs.map((d) => ({ slug: d.id, ...d.data() }));
       if (lojas.length) return lojas;
     }
