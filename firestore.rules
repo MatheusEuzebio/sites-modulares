@@ -1,44 +1,24 @@
 rules_version = '2';
-
-// Segurança (OWASP / multi-tenant):
-// - Leitura pública SOMENTE de cliente publicado (o site precisa abrir sem login).
-// - Escrita somente de usuário autenticado que seja admin (claim admin=true)
-//   ou dono daquele documento (campo donoUid == uid). Um dono nunca edita
-//   o documento de outro cliente (anti-IDOR/BOLA).
-// - Nenhuma outra coleção é acessível pelo cliente web.
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    function logado() {
-      return request.auth != null;
-    }
-    function admin() {
-      return logado() && request.auth.token.admin == true;
-    }
-    function donoDoDoc() {
-      return logado() && resource.data.donoUid == request.auth.uid;
-    }
-    function donoDoNovoDoc() {
-      return logado() && request.resource.data.donoUid == request.auth.uid;
-    }
-    // Campos mínimos e tipos básicos; barra documento gigante ou malformado.
+    function logado() { return request.auth != null; }
+    function admin() { return logado() && request.auth.token.admin == true; }
+    function donoDoDoc() { return logado() && resource.data.donoUid == request.auth.uid; }
+    function donoDoNovoDoc() { return logado() && request.resource.data.donoUid == request.auth.uid; }
     function clienteValido() {
       let d = request.resource.data;
       return d.nome is string && d.nome.size() > 0 && d.nome.size() <= 120
         && d.nicho in ['comida', 'servico', 'loja', 'academia']
-        && d.publicado is bool
-        && d.whatsapp is string && d.whatsapp.size() <= 15;
+        && d.publicado is bool && d.donoUid is string
+        && (!('whatsapp' in d) || (d.whatsapp is string && d.whatsapp.size() <= 15));
     }
-
     match /clientes/{slug} {
       allow get: if resource.data.publicado == true || admin() || donoDoDoc();
-      // Listagem pública proibida: ninguém enumera a carteira de clientes.
       allow list: if resource.data.publicado == true || admin() || donoDoDoc();
       allow create: if (admin() || (donoDoNovoDoc() && request.resource.data.publicado == false)) && clienteValido();
       allow update: if (admin() || (donoDoDoc() && donoDoNovoDoc() && request.resource.data.publicado == resource.data.publicado)) && clienteValido();
       allow delete: if admin();
     }
-
     match /{document=**} {
       allow read, write: if false;
     }
