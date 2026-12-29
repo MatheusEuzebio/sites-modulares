@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vitrine-sao-marcos.pages.dev/sitemap.xml
