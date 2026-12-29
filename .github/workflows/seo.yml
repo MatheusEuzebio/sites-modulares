@@ -1,0 +1,87 @@
+name: seo
+"on":
+  push:
+    paths:
+      - ".github/workflows/seo.yml"
+permissions:
+  contents: write
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar SEO
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          base = "https://vitrine-sao-marcos.pages.dev"
+          titulo = "Vitrine São Marcos — Sites para comércios locais de São Marcos, Salvador"
+          desc = "A Vitrine São Marcos cria sites de uma página para comércios de São Marcos e bairros vizinhos de Salvador (BA): cardápio ou serviços, fotos, endereço e contato direto no WhatsApp. Veja as demonstrações."
+          img = base + "/assets/pizza-hero.jpg"
+          p = pathlib.Path("index.html"); h = p.read_text(encoding="utf-8")
+          h = re.sub(r"<title>.*?</title>", f"<title>{titulo}</title>", h, count=1)
+          h = re.sub(r'(<meta name="description" content=")[^"]*(")', r"\g<1>" + desc + r"\g<2>", h, count=1)
+          if "rel=\"canonical\"" not in h:
+              extra = f'''
+              <link rel="canonical" href="{base}/">
+              <meta name="robots" content="index, follow">
+              <meta property="og:type" content="website">
+              <meta property="og:locale" content="pt_BR">
+              <meta property="og:site_name" content="Vitrine São Marcos">
+              <meta property="og:title" content="{titulo}">
+              <meta property="og:description" content="{desc}">
+              <meta property="og:url" content="{base}/">
+              <meta property="og:image" content="{img}">
+              <meta name="twitter:card" content="summary_large_image">
+              <meta name="twitter:title" content="{titulo}">
+              <meta name="twitter:description" content="{desc}">
+              <meta name="twitter:image" content="{img}">
+              <script type="application/ld+json">
+              {{"@context":"https://schema.org","@type":"ProfessionalService","name":"Vitrine São Marcos","url":"{base}/","description":"{desc}","image":"{img}","areaServed":[{{"@type":"Place","name":"São Marcos, Salvador - BA"}},{{"@type":"City","name":"Salvador"}}]}}
+              </script>
+              '''
+              h = h.replace("</head>", extra + "</head>", 1)
+          p.write_text(h, encoding="utf-8")
+          pathlib.Path("robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+          urls = ["/", "/pizzaria-demo", "/barbearia-demo", "/petshop-demo"]
+          sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
+          pathlib.Path("sitemap.xml").write_text(sm, encoding="utf-8")
+          p = pathlib.Path("js/app.js"); a = p.read_text(encoding="utf-8")
+          helper = '''
+          function definirMeta({ titulo, descricao, url, robots, imagem }) {
+            document.title = titulo;
+            const meta = (attr, chave, valor) => {
+              let el = document.head.querySelector(`meta[${attr}="${chave}"]`);
+              if (!el) { el = document.createElement("meta"); el.setAttribute(attr, chave); document.head.appendChild(el); }
+              el.setAttribute("content", valor);
+            };
+            meta("name", "description", descricao);
+            meta("name", "robots", robots);
+            meta("property", "og:title", titulo);
+            meta("property", "og:description", descricao);
+            meta("property", "og:url", url);
+            if (imagem) meta("property", "og:image", imagem);
+            meta("name", "twitter:title", titulo);
+            meta("name", "twitter:description", descricao);
+            if (imagem) meta("name", "twitter:image", imagem);
+            let canon = document.head.querySelector('link[rel="canonical"]');
+            if (!canon) { canon = document.createElement("link"); canon.rel = "canonical"; document.head.appendChild(canon); }
+            canon.href = url;
+          }
+          '''
+          if "function definirMeta" not in a:
+              a = a.replace("const app = document.getElementById", helper + "\nconst app = document.getElementById", 1)
+          a = a.replace('document.title = c.nome + " — " + c.slogan;', 'definirMeta({ titulo: c.nome + (c.demonstracao ? " (demonstração)" : "") + " — Vitrine São Marcos", descricao: (c.demonstracao ? "Demonstração fictícia da Vitrine São Marcos: " : "") + c.slogan, url: "https://vitrine-sao-marcos.pages.dev/" + (c.slug || slug), robots: c.demonstracao ? "noindex, nofollow" : "index, follow", imagem: c.heroImagem && c.heroImagem.startsWith("/") ? "https://vitrine-sao-marcos.pages.dev" + c.heroImagem : c.heroImagem });', 1)
+          a = a.replace('document.title = "Vitrine São Marcos — Sites para comércios locais";', f'definirMeta({{ titulo: "{titulo}", descricao: "{desc}", url: "{base}/", robots: "index, follow", imagem: "{img}" }});', 1)
+          a = a.replace('<span class="demo-badge">Demonstrações</span>', '<span class="demo-badge">Vitrine São Marcos · Demonstrações</span>', 1)
+          a = a.replace('Negócio fictício criado só para demonstração. Preços e horários são de exemplo.', 'Negócio fictício criado só para demonstração pela Vitrine São Marcos. Preços e horários são de exemplo.', 1)
+          p.write_text(a, encoding="utf-8")
+          print("seo ok")
+          PY
+          rm -f .github/workflows/seo.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "SEO da Vitrine Sao Marcos e marca nos demos"
+          git push
