@@ -1,0 +1,35 @@
+name: diag
+"on":
+  push:
+    paths:
+      - ".github/workflows/diag.yml"
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Simular home
+        run: |
+          cat > /tmp/diag.mjs <<'JS'
+          import fs from "node:fs";
+          const app = { innerHTML: "", textContent: "", querySelectorAll: () => [], }; 
+          globalThis.document = { title: "", documentElement: { style: { setProperty() {} } }, head: { querySelector: () => ({ setAttribute() {} }), appendChild() {} }, createElement: () => ({ setAttribute() {} }), getElementById: (id) => id === "app" ? app : { textContent: "", hidden: false, addEventListener() {}, scrollIntoView() {} }, querySelectorAll: () => [] };
+          globalThis.location = { pathname: "/", search: "" };
+          globalThis.window = globalThis;
+          globalThis.fetch = async () => ({ ok: true, json: async () => JSON.parse(fs.readFileSync("data/demo-clientes.json", "utf8")) });
+          process.on("unhandledRejection", (e) => console.log("UNHANDLED", e));
+          try { await import(process.cwd() + "/js/app.js"); } catch (e) { console.log("IMPORT_ERRO", e); }
+          await new Promise((r) => setTimeout(r, 7000));
+          console.log("HTML_LEN", app.innerHTML.length);
+          console.log(app.innerHTML.slice(0, 500));
+          JS
+          node /tmp/diag.mjs
+          rm -f .github/workflows/diag.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Limpar diag" || echo nada
+          git push || true
