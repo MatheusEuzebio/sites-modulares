@@ -272,3 +272,123 @@ function botaoSair(){const b=elV('button','Sair');b.addEventListener('click',()=
 function telaEditar(user,slug,d){area.innerHTML='';status.textContent=d.publicado?'Sua loja está publicada na Vitrine.':'Sua loja está aguardando aprovação para aparecer na Vitrine. Você já pode editar tudo.';const c=elV('div');c.className='cartao';c.appendChild(elV('h2','Editar minha loja'));c.appendChild(elV('p','Endereço: /'+slug));const nome=campo(c,'Nome','ed-nome','text',d.nome);c.appendChild(elV('label','Categoria principal'));const nicho=elV('select');[['comida','Comida'],['servico','Beleza e serviços'],['loja','Loja / pet'],['academia','Academia']].forEach(([v,t])=>{const o=elV('option',t);o.value=v;if(d.nicho===v)o.selected=true;nicho.appendChild(o);});c.appendChild(nicho);const categoria=campo(c,'Categoria (texto exibido)','ed-categoria','text',d.categoria);const chamada=campo(c,'Chamada curta','ed-chamada','text',d.chamada);const foto=campo(c,'Foto principal (URL)','ed-foto','url',d.foto);const logo=campo(c,'Logo (URL)','ed-logo','url',d.logo);const cor1=campo(c,'Cor principal','ed-cor1','color',(d.cores&&d.cores.primaria)||'#146b4a');const cor2=campo(c,'Cor secundária','ed-cor2','color',(d.cores&&d.cores.secundaria)||'#f5b301');const horarios=campo(c,'Horários','ed-horarios','text',d.horarios);const endereco=campo(c,'Endereço','ed-endereco','text',d.endereco);const whats=campo(c,'WhatsApp (só números, com DDD)','ed-whats','tel',d.whatsapp);const insta=campo(c,'Instagram (@ ou URL)','ed-insta','text',d.instagram);c.appendChild(elV('h3','Módulos'));const mods={};['cardapio','catalogo','servicos','galeria','whatsapp','planos'].forEach(m=>{const span=elV('span');span.className='item';const cb=elV('input');cb.type='checkbox';cb.id='mod-'+m;cb.checked=!d.modulos||d.modulos[m]!==false;const l=elV('label',m);l.htmlFor=cb.id;span.appendChild(cb);span.appendChild(l);c.appendChild(span);mods[m]=cb;});c.appendChild(elV('label','Itens do cardápio/catálogo/serviços (JSON: nome, preco, categoria, foto)'));const itens=elV('textarea');itens.rows=10;itens.value=JSON.stringify(d.itens||[],null,2);c.appendChild(itens);const b=elV('button','Salvar alterações');b.addEventListener('click',async()=>{let lista;try{lista=JSON.parse(itens.value||'[]');if(!Array.isArray(lista))throw 0;}catch(e){status.textContent='Itens inválidos: confira o JSON.';return;}const modulos={};Object.keys(mods).forEach(m=>modulos[m]=mods[m].checked);try{await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db,'clientes',slug),{nome:nome.value.trim(),nicho:nicho.value,categoria:categoria.value.trim(),chamada:chamada.value.trim(),foto:foto.value.trim(),logo:logo.value.trim(),cores:{primaria:cor1.value,secundaria:cor2.value},horarios:horarios.value.trim(),endereco:endereco.value.trim(),whatsapp:whats.value.replace(/\D/g,'').slice(0,15),instagram:insta.value.trim(),itens:lista,modulos,donoUid:user.uid,publicado:!!d.publicado});status.textContent='Alterações salvas!';}catch(e){status.textContent='Não foi possível salvar. Tente de novo.';}});c.appendChild(b);area.appendChild(c);botaoSair();}
 fb.authMod.onAuthStateChanged(fb.auth,async(user)=>{if(!user){telaLogin();return;}status.textContent='Carregando sua loja...';try{const q=fb.fsMod.query(fb.fsMod.collection(fb.db,'clientes'),fb.fsMod.where('donoUid','==',user.uid));const snap=await fb.fsMod.getDocs(q);if(snap.empty)telaSemLoja(user);else{const docSnap=snap.docs[0];telaEditar(user,docSnap.id,docSnap.data());}}catch(e){status.textContent='Não foi possível carregar sua loja agora.';}});}
 if(location.pathname==='/'){document.addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b||b.textContent.trim()!=='Pedir orçamento')return;const art=b.closest('article');if(!art)return;e.preventDefault();e.stopPropagation();const link=art.querySelector('a[href]');let slug='';try{slug=new URL(link.href).pathname.replace(/^\//,'');}catch(err){}location.href='/orcamento'+(slug?('?loja='+encodeURIComponent(slug)):'');},true);let tentativas=0;const timer=setInterval(()=>{tentativas++;document.querySelectorAll('a[href*="#orcamento"]').forEach(a=>a.href='/orcamento');const titulos=[...document.querySelectorAll('h2')];const orc=titulos.find(h=>h.textContent.trim()==='Monte seu orçamento');if(orc){const secao=orc.closest('section');if(secao&&secao.querySelector('input[type=checkbox]'))secao.style.display='none';else{orc.style.display='none';let n=orc.nextElementSibling;while(n&&n.tagName!=='FOOTER'){const prox=n.nextElementSibling;if(n.querySelector&&n.querySelector('article'))break;n.style.display='none';n=prox;}}if(!document.querySelector('#botao-orcamento-final')){const grande=elV('a','Fazer um orçamento');grande.id='botao-orcamento-final';grande.href='/orcamento';grande.className='botao';grande.style.cssText='display:block;text-align:center;font-size:22px;padding:20px;margin:44px 8px;background:#146b4a;color:#fff;border-radius:999px;text-decoration:none;font-weight:800';(secao||orc).parentNode.insertBefore(grande,secao||orc);}clearInterval(timer);}if(tentativas>40)clearInterval(timer);},300);}
+
+// orcamentosVitrine: pagina /orcamento e aba Orçamentos do administrador
+(function(){
+  const escO=(s)=>String(s==null?'':s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  async function fbO(){
+    const cfg=await import('./firebase-config.js');
+    const appMod=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+    const fsMod=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+    const authMod=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+    const app=appMod.getApps().length?appMod.getApp():appMod.initializeApp(cfg.firebaseConfig);
+    return {app,fsMod,authMod,db:fsMod.getFirestore(app),auth:authMod.getAuth(app)};
+  }
+  const ITENS=['Site de uma página','Cardápio','Catálogo','Galeria','Anúncio na Vitrine','Pack de artes','Manutenção mensal','Outro'];
+  function mensagemPronta(d){
+    return 'Olá, Vitrine São Marcos! Quero pedir um orçamento.\nNegócio: '+d.negocio+'\nResponsável: '+d.responsavel+'\nContato: '+d.contato+'\nBairro: '+(d.bairro||'-')+'\nTipo de negócio: '+d.tipoNegocio+'\nPreciso de: '+d.precisa.join(', ')+'\nJá tenho fotos/logo: '+(d.temFotosLogo==='sim'?'Sim':'Não')+(d.mensagem?'\nMensagem: '+d.mensagem:'');
+  }
+  async function copiarTexto(t,aviso){
+    try{await navigator.clipboard.writeText(t);if(aviso)aviso.textContent='Mensagem copiada!';}
+    catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');if(aviso)aviso.textContent='Mensagem copiada!';}catch(_){if(aviso)aviso.textContent=t;}ta.remove();}
+  }
+  function renderOrcamentoNovo(){
+    document.title='Peça um orçamento — Vitrine São Marcos';
+    const params=new URLSearchParams(location.search);
+    const lojaSlug=(params.get('loja')||'').slice(0,80);
+    const nicho=(params.get('nicho')||params.get('tipo')||'').slice(0,80);
+    const negocioPre=lojaSlug?lojaSlug.replace(/[-_]+/g,' ').replace(/\b\w/g,(c)=>c.toUpperCase()):'';
+    const app=document.getElementById('app')||document.body;
+    app.innerHTML='<style>.orc-wrap{max-width:720px;margin:0 auto;padding:24px 18px 48px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2b1f}.orc-wrap label{display:block;font-weight:600;margin:16px 0 6px}.orc-wrap input[type=text],.orc-wrap textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9bfa5;border-radius:10px;font:inherit;background:#fff}.orc-card{background:#fff;border:1px solid #e5dcc4;border-radius:16px;padding:22px;margin-top:18px}.orc-check{display:flex;gap:10px;align-items:center;font-weight:400;margin:10px 0}.orc-btn{background:#146b4a;color:#fff;border:0;border-radius:999px;padding:13px 24px;font:inherit;font-weight:700;cursor:pointer;margin:14px 10px 0 0}.orc-btn.sec{background:#fff;color:#146b4a;border:2px solid #146b4a}.orc-hp{position:absolute;left:-9999px;top:-9999px;height:1px;width:1px;overflow:hidden}</style>'
+    +'<div class="orc-wrap"><p><a href="/">← Vitrine São Marcos</a></p><h1>Peça um orçamento</h1>'
+    +'<p>Conte o que o seu negócio precisa. Preencha o formulário e envie: o pedido fica registrado para a Vitrine São Marcos.</p>'
+    +'<form class="orc-card" id="orc-form" novalidate>'
+    +'<label for="orc-negocio">Nome do negócio *</label><input type="text" id="orc-negocio" maxlength="120" required value="'+escO(negocioPre)+'">'
+    +'<label for="orc-responsavel">Responsável *</label><input type="text" id="orc-responsavel" maxlength="120" required>'
+    +'<label for="orc-contato">WhatsApp com DDD ou @ do Instagram *</label><input type="text" id="orc-contato" maxlength="60" required placeholder="Ex.: (71) 99999-9999 ou @minhaloja">'
+    +'<label for="orc-bairro">Bairro</label><input type="text" id="orc-bairro" maxlength="80">'
+    +'<label for="orc-tipo">Tipo de negócio *</label><input type="text" id="orc-tipo" maxlength="80" required placeholder="Ex.: pizzaria, barbearia, pet shop" value="'+escO(nicho)+'">'
+    +'<fieldset style="border:0;padding:0;margin:16px 0 0"><legend style="font-weight:600">O que você precisa? *</legend>'
+    +ITENS.map((i)=>'<label class="orc-check"><input type="checkbox" name="orc-precisa" value="'+escO(i)+'"> '+escO(i)+'</label>').join('')+'</fieldset>'
+    +'<fieldset style="border:0;padding:0;margin:16px 0 0"><legend style="font-weight:600">Já tem fotos/logo?</legend>'
+    +'<label class="orc-check"><input type="radio" name="orc-fotos" value="sim"> Sim</label>'
+    +'<label class="orc-check"><input type="radio" name="orc-fotos" value="nao" checked> Não</label></fieldset>'
+    +'<label for="orc-mensagem">Mensagem livre</label><textarea id="orc-mensagem" maxlength="1000" rows="4" placeholder="Conte mais sobre o que você precisa (opcional)"></textarea>'
+    +'<div class="orc-hp" aria-hidden="true"><label>Não preencha<input type="text" id="orc-website" tabindex="-1" autocomplete="off" maxlength="100"></label></div>'
+    +'<p id="orc-aviso" aria-live="polite"></p>'
+    +'<button type="submit" class="orc-btn" id="orc-enviar">Enviar pedido de orçamento</button>'
+    +'<button type="button" class="orc-btn sec" id="orc-copiar">Copiar mensagem pronta</button>'
+    +'</form><div id="orc-resultado"></div></div>';
+    const val=(id)=>document.getElementById(id).value.trim();
+    const aviso=document.getElementById('orc-aviso');
+    function coletar(){
+      return {negocio:val('orc-negocio').slice(0,120),responsavel:val('orc-responsavel').slice(0,120),contato:val('orc-contato').slice(0,60),bairro:val('orc-bairro').slice(0,80),tipoNegocio:val('orc-tipo').slice(0,80),precisa:[...document.querySelectorAll('input[name=orc-precisa]:checked')].map((i)=>i.value).slice(0,8),temFotosLogo:(document.querySelector('input[name=orc-fotos]:checked')||{}).value==='sim'?'sim':'nao',mensagem:val('orc-mensagem').slice(0,1000),lojaSlug:lojaSlug,nicho:nicho};
+    }
+    function validar(d){
+      if(!d.negocio||!d.responsavel||!d.contato||!d.tipoNegocio)return 'Preencha nome do negócio, responsável, contato e tipo de negócio.';
+      const digitos=d.contato.replace(/\D/g,'');
+      if(!(d.contato.startsWith('@')&&d.contato.length>=3)&&digitos.length<10)return 'Informe um WhatsApp com DDD ou um @ válido.';
+      if(!d.precisa.length)return 'Marque pelo menos uma opção do que você precisa.';
+      return '';
+    }
+    document.getElementById('orc-copiar').addEventListener('click',()=>{const d=coletar();const erro=validar(d);if(erro){aviso.textContent=erro;return;}copiarTexto(mensagemPronta(d),aviso);});
+    document.getElementById('orc-form').addEventListener('submit',async(e)=>{
+      e.preventDefault();
+      const d=coletar();const erro=validar(d);if(erro){aviso.textContent=erro;return;}
+      const btn=document.getElementById('orc-enviar');btn.disabled=true;aviso.textContent='Enviando...';
+      try{
+        if(!document.getElementById('orc-website').value){
+          const fb=await fbO();
+          await fb.fsMod.addDoc(fb.fsMod.collection(fb.db,'orcamentos'),Object.assign({},d,{status:'novo',criadoEm:fb.fsMod.serverTimestamp()}));
+        }
+        document.getElementById('orc-form').style.display='none';
+        const res=document.getElementById('orc-resultado');
+        res.innerHTML='<div class="orc-card"><h2>Pedido registrado</h2><p>Obrigado, '+escO(d.responsavel)+'! Recebemos o pedido de orçamento do negócio <strong>'+escO(d.negocio)+'</strong>.</p><ul><li>Tipo de negócio: '+escO(d.tipoNegocio)+'</li><li>Precisa de: '+escO(d.precisa.join(', '))+'</li><li>Contato informado: '+escO(d.contato)+'</li>'+(d.bairro?'<li>Bairro: '+escO(d.bairro)+'</li>':'')+'<li>Já tem fotos/logo: '+(d.temFotosLogo==='sim'?'Sim':'Não')+'</li></ul><p>Se quiser, copie a mensagem pronta e guarde uma cópia do pedido.</p><button type="button" class="orc-btn sec" id="orc-copiar2">Copiar mensagem pronta</button><p id="orc-aviso2" aria-live="polite"></p></div>';
+        document.getElementById('orc-copiar2').addEventListener('click',()=>copiarTexto(mensagemPronta(d),document.getElementById('orc-aviso2')));
+        res.scrollIntoView({behavior:'smooth'});
+      }catch(err){btn.disabled=false;aviso.textContent='Não foi possível registrar agora. Confira a conexão e tente de novo, ou copie a mensagem pronta.';}
+    });
+  }
+  async function abaOrcamentosAdmin(){
+    let fb;try{fb=await fbO();}catch(e){return;}
+    fb.authMod.onAuthStateChanged(fb.auth,async(user)=>{
+      if(!user)return;
+      let admin=false;try{const t=await user.getIdTokenResult();admin=t.claims.admin===true;}catch(e){}
+      if(!admin)return;
+      const injetar=()=>{
+        if(document.getElementById('orc-admin-aba'))return;
+        const main=document.querySelector('main')||document.getElementById('app')||document.body;
+        const caixa=document.createElement('section');caixa.id='orc-admin-aba';
+        caixa.style.cssText='max-width:960px;margin:18px auto;padding:0 18px;font-family:system-ui,sans-serif';
+        caixa.innerHTML='<button type="button" id="orc-admin-btn" style="background:#146b4a;color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer">Orçamentos</button><div id="orc-admin-lista" hidden style="margin-top:16px"></div>';
+        main.prepend(caixa);
+        document.getElementById('orc-admin-btn').addEventListener('click',async()=>{
+          const lista=document.getElementById('orc-admin-lista');
+          lista.hidden=!lista.hidden;if(lista.hidden)return;
+          lista.innerHTML='<p>Carregando orçamentos...</p>';
+          try{
+            const q=fb.fsMod.query(fb.fsMod.collection(fb.db,'orcamentos'),fb.fsMod.orderBy('criadoEm','desc'),fb.fsMod.limit(100));
+            const snap=await fb.fsMod.getDocs(q);
+            if(snap.empty){lista.innerHTML='<p>Nenhum pedido de orçamento ainda.</p>';return;}
+            lista.innerHTML='';
+            snap.forEach((docSnap)=>{
+              const d=docSnap.data();
+              const data=d.criadoEm&&d.criadoEm.toDate?d.criadoEm.toDate().toLocaleString('pt-BR'):'-';
+              const card=document.createElement('article');
+              card.style.cssText='background:#fff;border:1px solid #e5dcc4;border-radius:14px;padding:16px;margin:12px 0';
+              card.innerHTML='<h3 style="margin:0 0 8px">'+escO(d.negocio||'(sem nome)')+'</h3><p style="margin:4px 0">Tipo: '+escO(d.tipoNegocio||'-')+(d.bairro?' · Bairro: '+escO(d.bairro):'')+'</p><p style="margin:4px 0">Pedido: '+escO(Array.isArray(d.precisa)?d.precisa.join(', '):(d.precisa||'-'))+'</p><p style="margin:4px 0">Responsável: '+escO(d.responsavel||'-')+' · Contato: '+escO(d.contato||'-')+'</p><p style="margin:4px 0">Fotos/logo: '+(d.temFotosLogo==='sim'?'Sim':'Não')+' · Data: '+escO(data)+'</p>'+(d.mensagem?'<p style="margin:4px 0">Mensagem: '+escO(d.mensagem)+'</p>':'')+'<label>Status <select data-orc-status><option value="novo">novo</option><option value="respondido">respondido</option><option value="fechado">fechado</option><option value="nao-fechou">não fechou</option></select></label> <button type="button" data-orc-copiar>Copiar contato</button> <span data-orc-aviso aria-live="polite"></span>';
+              const sel=card.querySelector('[data-orc-status]');sel.value=['novo','respondido','fechado','nao-fechou'].includes(d.status)?d.status:'novo';
+              sel.addEventListener('change',async()=>{const av=card.querySelector('[data-orc-aviso]');try{await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db,'orcamentos',docSnap.id),{status:sel.value,atualizadoEm:fb.fsMod.serverTimestamp()});av.textContent='Status salvo.';}catch(e){av.textContent='Erro ao salvar status.';}});
+              card.querySelector('[data-orc-copiar]').addEventListener('click',()=>copiarTexto(d.contato||'',card.querySelector('[data-orc-aviso]')));
+              lista.appendChild(card);
+            });
+          }catch(e){lista.innerHTML='<p>Não foi possível carregar os orçamentos. Verifique se você entrou como administrador e se as regras do Firestore já foram publicadas.</p>';}
+        });
+      };
+      injetar();
+      new MutationObserver(injetar).observe(document.body,{childList:true,subtree:true});
+    });
+  }
+  if(location.pathname==='/orcamento')renderOrcamentoNovo();
+  if(location.pathname==='/admin')abaOrcamentosAdmin();
+})();
