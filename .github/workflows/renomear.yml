@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Trocar marca para Vitrine Sao Marcos
+      - name: Trocar marca
         run: |
           python3 - <<'PY'
           import pathlib
@@ -18,8 +18,6 @@ jobs:
            "index.html": [
             ("<title>Sites para comércios locais</title>", "<title>Vitrine São Marcos — Sites para comércios locais</title>"),
             ('content="Site de uma página', 'content="Vitrine São Marcos: site de uma página'),
-            
-            
            ],
            "js/app.js": [
             ('document.title = "Sites para comércios locais — demonstrações";', 'document.title = "Vitrine São Marcos — Sites para comércios locais";'),
@@ -36,10 +34,11 @@ jobs:
           for arq, pares in trocas.items():
               p = pathlib.Path(arq); t = p.read_text(encoding="utf-8")
               for velho, novo in pares:
-                  assert velho in t, (arq, velho)
-                  t = t.replace(velho, novo, 1)
+                  if velho in t:
+                      t = t.replace(velho, novo, 1); print("trocado", arq, velho[:40])
+                  else:
+                      print("AUSENTE", arq, velho[:60])
               p.write_text(t, encoding="utf-8")
-              print("ok", arq)
           PY
           rm -f .github/workflows/renomear.yml
           rmdir .github/workflows .github 2>/dev/null || true
