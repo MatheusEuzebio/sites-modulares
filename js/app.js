@@ -141,9 +141,9 @@ function ligarPulso() {
 }
 
 function renderHome(demos) {
-  definirMeta({ titulo: "Vitrine São Marcos — Sites para comércios locais de São Marcos, Salvador", descricao: "A Vitrine São Marcos cria sites de uma página para comércios de São Marcos e bairros vizinhos de Salvador (BA): cardápio ou serviços, fotos, endereço e contato direto no WhatsApp. Veja as demonstrações.", url: "https://vitrine-sao-marcos.pages.dev/", robots: "index, follow", imagem: "https://vitrine-sao-marcos.pages.dev/assets/pizza-hero.jpg" });
+  definirMeta({ titulo: "Vitrine São Marcos — Sites para comércios locais de São Marcos, Salvador", descricao: "A Vitrine São Marcos cria sites de uma página para comércios de São Marcos e bairros vizinhos de Salvador (BA): cardápio ou serviços, fotos, endereço e contato direto no WhatsApp. Veja as demonstrações.", url: "https://vitrine-sao-marcos.pages.dev/", robots: "index, follow", imagem: "https://vitrine-sao-marcos.pages.dev/assets/logo-vitrine-sao-marcos.webp" });
   app.innerHTML = `<main class="home" id="conteudo">
-    <span class="demo-badge">Vitrine São Marcos · Demonstrações</span>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img src="/assets/logo-vitrine-sao-marcos.webp" alt="Logo da Vitrine São Marcos" width="72" height="72" style="width:72px;height:72px;object-fit:cover;border-radius:16px"><span class="demo-badge">Vitrine São Marcos · Demonstrações</span></div>
     <h1>Site de uma página para o comércio do bairro</h1>
     <p class="lead">A Vitrine São Marcos cria o site do seu comércio: cardápio ou serviços com foto e preço, horário, rota e pedido direto no WhatsApp. Um sistema só: cada cliente é um documento no banco, com módulos ligados conforme o negócio.</p>
     <section><h2>Veja os exemplos</h2><div class="grade">
