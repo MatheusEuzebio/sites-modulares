@@ -267,3 +267,5 @@ function renderHome(lojas) {
     catch (e) { aviso.textContent = mensagem; }
   });
 }
+
+iniciar();
