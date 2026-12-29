@@ -142,7 +142,7 @@ function ligarPulso() {
   });
 }
 
-function renderHome(demos) {
+function renderHomeAntiga(demos) {
   definirMeta({ titulo: "Vitrine São Marcos — Sites para comércios locais de São Marcos, Salvador", descricao: "A Vitrine São Marcos cria sites de uma página para comércios de São Marcos e bairros vizinhos de Salvador (BA): cardápio ou serviços, fotos, endereço e contato direto no WhatsApp. Veja as demonstrações.", url: "https://vitrine-sao-marcos.pages.dev/", robots: "index, follow", imagem: "https://vitrine-sao-marcos.pages.dev/assets/logo-vitrine-sao-marcos.webp" });
   app.innerHTML = `<main class="home" id="conteudo">
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img src="/assets/logo-vitrine-sao-marcos.webp" alt="Logo da Vitrine São Marcos" width="72" height="72" style="width:72px;height:72px;object-fit:cover;border-radius:16px"><span class="demo-badge">Vitrine São Marcos · Demonstrações</span></div>
