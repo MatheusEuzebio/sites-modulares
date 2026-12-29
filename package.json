@@ -1,0 +1,1 @@
+{"description":"Sistema modular de sites de uma página para comércios locais (template único + Firestore por cliente).","devDependencies":{"firebase-admin":"^13.0.0"},"name":"sites-modulares","private":true,"scripts":{"dev":"python3 -m http.server 8000","seed":"node scripts/seed.mjs","test":"node --test tests/utils.test.mjs"},"type":"module","version":"1.0.0"}

@@ -1,0 +1,344 @@
+{
+  "barbearia-demo": {
+    "categorias": [
+      "Serviços",
+      "Combos"
+    ],
+    "corPrimaria": "#1f2937",
+    "corSecundaria": "#b45309",
+    "demonstracao": true,
+    "depoimentos": [
+      {
+        "nome": "Cliente de demonstração",
+        "texto": "Exemplo de depoimento: aqui entra a avaliação real autorizada pelo cliente."
+      }
+    ],
+    "endereco": "Rua de Demonstração, 200 — São Marcos, Salvador - BA",
+    "galeria": [
+      {
+        "imagem": "assets/barber-chair.jpg",
+        "legenda": "Cadeira clássica"
+      },
+      {
+        "imagem": "assets/barber-tools.jpg",
+        "legenda": "Ferramentas profissionais"
+      },
+      {
+        "imagem": "assets/barber-fade.jpg",
+        "legenda": "Degradê preciso"
+      }
+    ],
+    "heroAlt": "Barbeiro fazendo corte em cliente",
+    "heroImagem": "assets/barber-hero.jpg",
+    "horario": [
+      {
+        "dia": "Segunda a sexta",
+        "hora": "9h às 19h"
+      },
+      {
+        "dia": "Sábado",
+        "hora": "8h às 17h"
+      },
+      {
+        "dia": "Domingo",
+        "hora": "Fechado"
+      }
+    ],
+    "instagram": "barbearia.demo",
+    "itens": [
+      {
+        "categoria": "Serviços",
+        "descricao": "Degradê na máquina e tesoura, com acabamento.",
+        "imagem": "assets/barber-fade.jpg",
+        "nome": "Corte Degradê",
+        "preco": 35
+      },
+      {
+        "categoria": "Serviços",
+        "descricao": "Toalha quente, navalha e óleo finalizador.",
+        "imagem": "assets/barber-beard.jpg",
+        "nome": "Barba na Navalha",
+        "preco": 30
+      },
+      {
+        "categoria": "Combos",
+        "descricao": "O combo completo para sair renovado.",
+        "imagem": "assets/barber-chair.jpg",
+        "nome": "Corte + Barba",
+        "preco": 55
+      },
+      {
+        "categoria": "Combos",
+        "descricao": "Combo premium com acabamento completo.",
+        "imagem": "assets/barber-tools.jpg",
+        "nome": "Corte + Barba + Sobrancelha",
+        "preco": 65
+      }
+    ],
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=S%C3%A3o+Marcos+Salvador+BA",
+    "modulos": {
+      "depoimentos": true,
+      "endereco": true,
+      "galeria": true,
+      "hero": true,
+      "horario": true,
+      "instagram": true,
+      "itens": true
+    },
+    "nicho": "servico",
+    "nome": "Barbearia Corte Fino",
+    "publicado": true,
+    "selos": [
+      "Hora marcada",
+      "Navalha e acabamento",
+      "Ambiente climatizado"
+    ],
+    "slogan": "Corte, barba e acabamento com hora marcada no WhatsApp",
+    "slug": "barbearia-demo",
+    "whatsapp": "5571999999999"
+  },
+  "petshop-demo": {
+    "categorias": [
+      "Banho",
+      "Tosa",
+      "Pacotes"
+    ],
+    "corPrimaria": "#0f766e",
+    "corSecundaria": "#134e4a",
+    "demonstracao": true,
+    "depoimentos": [
+      {
+        "nome": "Cliente de demonstração",
+        "texto": "Exemplo de depoimento: aqui entra a avaliação real autorizada pelo cliente."
+      }
+    ],
+    "endereco": "Rua de Demonstração, 300 — São Marcos, Salvador - BA",
+    "galeria": [
+      {
+        "imagem": "assets/pet-bath.jpg",
+        "legenda": "Banho com carinho"
+      },
+      {
+        "imagem": "assets/pet-tosa.jpg",
+        "legenda": "Tosa cuidadosa"
+      },
+      {
+        "imagem": "assets/pet-cat.jpg",
+        "legenda": "Também atendemos gatos"
+      }
+    ],
+    "heroAlt": "Cachorro feliz após banho e tosa",
+    "heroImagem": "assets/pet-dog.jpg",
+    "horario": [
+      {
+        "dia": "Segunda a sexta",
+        "hora": "8h às 18h"
+      },
+      {
+        "dia": "Sábado",
+        "hora": "8h às 14h"
+      },
+      {
+        "dia": "Domingo",
+        "hora": "Fechado"
+      }
+    ],
+    "instagram": "petshop.demo",
+    "itens": [
+      {
+        "categoria": "Banho",
+        "descricao": "Banho completo, secagem e perfume.",
+        "imagem": "assets/pet-bath.jpg",
+        "nome": "Banho Porte Pequeno",
+        "preco": 45
+      },
+      {
+        "categoria": "Banho",
+        "descricao": "Banho completo para cães grandes.",
+        "imagem": "assets/pet-spa.jpg",
+        "nome": "Banho Porte Grande",
+        "preco": 75
+      },
+      {
+        "categoria": "Tosa",
+        "descricao": "Tosa nas áreas íntimas, patas e rosto.",
+        "imagem": "assets/pet-tosa.jpg",
+        "nome": "Tosa Higiênica",
+        "preco": 40
+      },
+      {
+        "categoria": "Pacotes",
+        "descricao": "Pacote completo para sair cheiroso e arrumado.",
+        "imagem": "assets/pet-dog.jpg",
+        "nome": "Banho + Tosa Completa",
+        "preco": 95
+      },
+      {
+        "categoria": "Banho",
+        "descricao": "Manejo calmo, pensado para felinos.",
+        "imagem": "assets/pet-cat.jpg",
+        "nome": "Banho para Gatos",
+        "preco": 60
+      }
+    ],
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=S%C3%A3o+Marcos+Salvador+BA",
+    "modulos": {
+      "depoimentos": true,
+      "endereco": true,
+      "galeria": true,
+      "hero": true,
+      "horario": true,
+      "instagram": true,
+      "itens": true
+    },
+    "nicho": "servico",
+    "nome": "Pet Shop Amigo Fiel",
+    "publicado": true,
+    "selos": [
+      "Banho e tosa",
+      "Cães e gatos",
+      "Agendamento no WhatsApp"
+    ],
+    "slogan": "Banho, tosa e cuidado com carinho para cães e gatos",
+    "slug": "petshop-demo",
+    "whatsapp": "5571999999999"
+  },
+  "pizzaria-demo": {
+    "categorias": [
+      "Pizzas",
+      "Lanches",
+      "Bebidas"
+    ],
+    "corPrimaria": "#c2410c",
+    "corSecundaria": "#7c2d12",
+    "demonstracao": true,
+    "depoimentos": [
+      {
+        "nome": "Cliente de demonstração",
+        "texto": "Exemplo de depoimento: aqui entra a avaliação real autorizada pelo cliente."
+      }
+    ],
+    "endereco": "Rua de Demonstração, 100 — São Marcos, Salvador - BA",
+    "galeria": [
+      {
+        "imagem": "assets/pizza-oven.jpg",
+        "legenda": "Forno sempre quente"
+      },
+      {
+        "imagem": "assets/pizza-ing.jpg",
+        "legenda": "Ingredientes selecionados"
+      },
+      {
+        "imagem": "assets/burger.jpg",
+        "legenda": "Lanche caprichado"
+      },
+      {
+        "imagem": "assets/drink.jpg",
+        "legenda": "Bebida gelada"
+      }
+    ],
+    "heroAlt": "Pizza artesanal saindo do forno",
+    "heroImagem": "assets/pizza-hero.jpg",
+    "horario": [
+      {
+        "dia": "Segunda a quinta",
+        "hora": "17h às 22h"
+      },
+      {
+        "dia": "Sexta e sábado",
+        "hora": "17h às 23h"
+      },
+      {
+        "dia": "Domingo",
+        "hora": "17h às 22h"
+      }
+    ],
+    "instagram": "pizzaria.demo",
+    "itens": [
+      {
+        "categoria": "Pizzas",
+        "descricao": "Molho de tomate, mussarela, calabresa e cebola roxa.",
+        "imagem": "assets/menu-calabresa.jpg",
+        "nome": "Pizza Calabresa",
+        "preco": 44.9
+      },
+      {
+        "categoria": "Pizzas",
+        "descricao": "Frango desfiado, catupiry cremoso e orégano.",
+        "imagem": "assets/menu-frango-catupiry.jpg",
+        "nome": "Pizza Frango com Catupiry",
+        "preco": 49.9
+      },
+      {
+        "categoria": "Pizzas",
+        "descricao": "Presunto, ovo, cebola, pimentão e azeitona.",
+        "imagem": "assets/menu-portuguesa.jpg",
+        "nome": "Pizza Portuguesa",
+        "preco": 47.9
+      },
+      {
+        "categoria": "Pizzas",
+        "descricao": "Tomate fresco, mussarela e manjericão.",
+        "imagem": "assets/menu-marguerita.jpg",
+        "nome": "Pizza Marguerita",
+        "preco": 42.9
+      },
+      {
+        "categoria": "Lanches",
+        "descricao": "Blend suculento, queijo, alface, tomate e molho especial.",
+        "imagem": "assets/menu-xburger.jpg",
+        "nome": "X-Burger da Casa",
+        "preco": 24.9
+      },
+      {
+        "categoria": "Lanches",
+        "descricao": "Blend, bacon crocante, queijo e maionese temperada.",
+        "imagem": "assets/menu-xbacon.jpg",
+        "nome": "X-Bacon",
+        "preco": 29.9
+      },
+      {
+        "categoria": "Lanches",
+        "descricao": "Porção generosa para compartilhar.",
+        "imagem": "assets/menu-batata.jpg",
+        "nome": "Batata com Cheddar e Bacon",
+        "preco": 27.9
+      },
+      {
+        "categoria": "Bebidas",
+        "descricao": "Gelado, para acompanhar a pizza.",
+        "imagem": "assets/menu-refri-2l.jpg",
+        "nome": "Refrigerante 2L",
+        "preco": 13.9
+      },
+      {
+        "categoria": "Bebidas",
+        "descricao": "Feito na hora, sabores do dia.",
+        "imagem": "assets/menu-suco.jpg",
+        "nome": "Suco Natural",
+        "preco": 11.9
+      }
+    ],
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=S%C3%A3o+Marcos+Salvador+BA",
+    "modulos": {
+      "depoimentos": true,
+      "endereco": true,
+      "galeria": true,
+      "hero": true,
+      "horario": true,
+      "instagram": true,
+      "itens": true
+    },
+    "nicho": "comida",
+    "nome": "Pizzaria Sabor da Praça",
+    "publicado": true,
+    "selos": [
+      "Forno quente",
+      "Pedido no WhatsApp",
+      "Retirada no balcão"
+    ],
+    "slogan": "Pizza artesanal, lanche caprichado e pedido direto no WhatsApp",
+    "slug": "pizzaria-demo",
+    "whatsapp": "5571999999999"
+  }
+}

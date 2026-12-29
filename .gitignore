@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.local
+chave-servico*.json
+serviceAccount*.json
+firebase-debug.log
+.DS_Store
