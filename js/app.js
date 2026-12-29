@@ -142,24 +142,6 @@ function ligarPulso() {
   });
 }
 
-function renderHomeAntiga(demos) {
-  definirMeta({ titulo: "Vitrine São Marcos — Sites para comércios locais de São Marcos, Salvador", descricao: "A Vitrine São Marcos cria sites de uma página para comércios de São Marcos e bairros vizinhos de Salvador (BA): cardápio ou serviços, fotos, endereço e contato direto no WhatsApp. Veja as demonstrações.", url: "https://vitrine-sao-marcos.pages.dev/", robots: "index, follow", imagem: "https://vitrine-sao-marcos.pages.dev/assets/logo-vitrine-sao-marcos.webp" });
-  app.innerHTML = `<main class="home" id="conteudo">
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img src="/assets/logo-vitrine-sao-marcos.webp" alt="Logo da Vitrine São Marcos" width="72" height="72" style="width:72px;height:72px;object-fit:cover;border-radius:16px"><span class="demo-badge">Vitrine São Marcos · Demonstrações</span></div>
-    <h1>Site de uma página para o comércio do bairro</h1>
-    <p class="lead">A Vitrine São Marcos cria o site do seu comércio: cardápio ou serviços com foto e preço, horário, rota e pedido direto no WhatsApp. Um sistema só: cada cliente é um documento no banco, com módulos ligados conforme o negócio.</p>
-    <section><h2>Veja os exemplos</h2><div class="grade">
-    ${Object.values(demos).map(c => `<a class="card demo-card" href="/${esc(c.slug)}">
-      <img src="${esc(urlSegura(c.heroImagem))}" alt="${esc(c.heroAlt || c.nome)}">
-      <div class="card-corpo"><h3>${esc(c.nome)}</h3><p>${esc(c.slogan)}</p><span class="preco">Abrir demonstração →</span></div></a>`).join("")}
-    </div></section>
-    <section><h2>Preço justo por tipo de negócio</h2><div class="precos">
-      ${[["Serviço simples", "R$ 497", "Barbearia, salão, pet shop, lavanderia"], ["Comida", "R$ 697", "Cardápio com foto e pedido no WhatsApp"], ["Academia e studio", "R$ 697", "Planos, horários e aula experimental"], ["Loja e moda", "R$ 897", "Catálogo e reserva no WhatsApp"]]
-        .map(([t, p, d]) => `<div class="painel"><h3>${t}</h3><p class="preco">${p}</p><p style="color:var(--suave)">${d}</p></div>`).join("")}
-    </div><p class="sub" style="margin-top:16px">Mensalidade de manutenção a partir de R$ 49/mês. Demonstrações com negócios fictícios. Vitrine São Marcos.</p></section>
-  </main>`;
-}
-
 function renderErro() {
   app.innerHTML = `<main class="home"><div class="erro"><h1>Esse endereço não existe</h1>
   <p>Confira o nome do negócio no link ou volte para as lojas.</p>
@@ -269,3 +251,6 @@ function renderHome(lojas) {
     renderCliente(cliente);
   } catch { renderErro(); }
 })();
+
+// filtroCategoriasVitrine
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const cats = { 'Todas': null, 'Comida': 'Comida', 'Beleza': 'Beleza', 'Pet': 'Pet', 'Loja': 'Loja', 'Academia e servi\u00e7os': 'Academia e servi\u00e7os' }; const rotulo = b.textContent.trim(); if (!(rotulo in cats)) return; const alvo = cats[rotulo]; document.querySelectorAll('article').forEach((a) => { a.style.display = (!alvo || a.textContent.includes(alvo)) ? '' : 'none'; }); });
