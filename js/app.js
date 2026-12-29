@@ -168,7 +168,7 @@ function renderErro() {
 
 (async () => {
   try {
-    if (!slug) { renderHome(await carregarLojas()); return; }
+    if (!slug) { renderHome(await Promise.race([carregarLojas(), new Promise((res) => setTimeout(async () => res(Object.values(await carregarDemo())), 5000))])); return; }
     let cliente = null;
     try { cliente = await carregarDoFirestore(slug); } catch { cliente = null; }
     if (!cliente) cliente = (await carregarDemo())[slug] || null;
