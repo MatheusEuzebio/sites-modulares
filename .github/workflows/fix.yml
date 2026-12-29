@@ -1,0 +1,31 @@
+name: fix
+"on":
+  push:
+    paths:
+      - ".github/workflows/fix.yml"
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Meta dos demos
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("js/app.js"); a = p.read_text(encoding="utf-8")
+          velho = "document.title = `${c.nome} — ${c.slogan}`;"
+          novo = 'definirMeta({ titulo: c.nome + (c.demonstracao ? " (demonstração)" : "") + " — Vitrine São Marcos", descricao: (c.demonstracao ? "Demonstração fictícia da Vitrine São Marcos: " : "") + c.slogan, url: "https://vitrine-sao-marcos.pages.dev/" + (c.slug || slug), robots: c.demonstracao ? "noindex, nofollow" : "index, follow", imagem: c.heroImagem && c.heroImagem.startsWith("/") ? "https://vitrine-sao-marcos.pages.dev" + c.heroImagem : c.heroImagem });'
+          print("titulo demo", velho in a)
+          a = a.replace(velho, novo, 1)
+          a = a.replace("Negócio fictício criado para demonstração.", "Negócio fictício criado para demonstração pela Vitrine São Marcos.")
+          p.write_text(a, encoding="utf-8")
+          PY
+          rm -f .github/workflows/fix.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Meta noindex e marca nos demos"
+          git push
