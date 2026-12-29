@@ -1,0 +1,29 @@
+name: fallback
+"on":
+  push:
+    paths:
+      - ".github/workflows/fallback.yml"
+permissions:
+  contents: write
+jobs:
+  fallback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fallback home
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("js/app.js"); a = p.read_text(encoding="utf-8")
+          velho = "renderHome(await carregarLojas())"
+          novo = "renderHome(await Promise.race([carregarLojas(), new Promise((res) => setTimeout(async () => res(Object.values(await carregarDemo())), 5000))]))"
+          print(velho in a); a = a.replace(velho, novo, 1)
+          p.write_text(a, encoding="utf-8")
+          PY
+          rm -f .github/workflows/fallback.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Fallback rapido da home"
+          git push
