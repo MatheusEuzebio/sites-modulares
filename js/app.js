@@ -168,7 +168,7 @@ function renderErro() {
 
 (async () => {
   try {
-    if (!slug) { renderHome(await carregarDemo()); return; }
+    if (!slug) { renderHome(await carregarLojas()); return; }
     let cliente = null;
     try { cliente = await carregarDoFirestore(slug); } catch { cliente = null; }
     if (!cliente) cliente = (await carregarDemo())[slug] || null;
