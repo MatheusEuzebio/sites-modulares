@@ -12,12 +12,37 @@ service cloud.firestore {
         && d.publicado is bool && d.donoUid is string
         && (!('whatsapp' in d) || (d.whatsapp is string && d.whatsapp.size() <= 15));
     }
+    function orcamentoValido() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['negocio','responsavel','contato','bairro','tipoNegocio','precisa','temFotosLogo','mensagem','lojaSlug','nicho','status','criadoEm'])
+        && d.keys().hasAll(['negocio','responsavel','contato','bairro','tipoNegocio','precisa','temFotosLogo','mensagem','lojaSlug','nicho','status','criadoEm'])
+        && d.negocio is string && d.negocio.size() > 0 && d.negocio.size() <= 120
+        && d.responsavel is string && d.responsavel.size() > 0 && d.responsavel.size() <= 120
+        && d.contato is string && d.contato.size() >= 3 && d.contato.size() <= 60
+        && d.bairro is string && d.bairro.size() <= 80
+        && d.tipoNegocio is string && d.tipoNegocio.size() > 0 && d.tipoNegocio.size() <= 80
+        && d.precisa is list && d.precisa.size() >= 1 && d.precisa.size() <= 8
+        && d.temFotosLogo in ['sim','nao']
+        && d.mensagem is string && d.mensagem.size() <= 1000
+        && d.lojaSlug is string && d.lojaSlug.size() <= 80
+        && d.nicho is string && d.nicho.size() <= 80
+        && d.status == 'novo'
+        && d.criadoEm == request.time;
+    }
     match /clientes/{slug} {
       allow get: if resource.data.publicado == true || admin() || donoDoDoc();
       allow list: if resource.data.publicado == true || admin() || donoDoDoc();
       allow create: if (admin() || (donoDoNovoDoc() && request.resource.data.publicado == false)) && clienteValido();
       allow update: if (admin() || (donoDoDoc() && donoDoNovoDoc() && request.resource.data.publicado == resource.data.publicado)) && clienteValido();
       allow delete: if admin();
+    }
+    match /orcamentos/{orcamentoId} {
+      allow create: if orcamentoValido();
+      allow get, list, delete: if admin();
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','atualizadoEm'])
+        && request.resource.data.status in ['novo','respondido','fechado','nao-fechou']
+        && (!('atualizadoEm' in request.resource.data) || request.resource.data.atualizadoEm == request.time);
     }
     match /{document=**} {
       allow read, write: if false;
